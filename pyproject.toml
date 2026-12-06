@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pharmacovigilance-signal-detection"
+version = "1.0.0"
+description = "Signal Desk: FAERS pharmacovigilance signal detection, drug-event disproportionality and serious-outcome NLP triage."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Khaled Ben Taieb" }]
+dependencies = [
+  "numpy>=2.1,<3",
+  "pandas>=2.3,<3",
+  "pyarrow>=18,<20",
+  "scipy>=1.15,<2",
+  "scikit-learn>=1.6,<2",
+  "matplotlib>=3.9,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "pytest-cov>=6,<7",
+  "ruff>=0.9,<1",
+  "mypy>=1.13,<2",
+  "pandas-stubs>=2.2,<3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pharmacovigilance"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 150
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PL", "RUF", "NPY", "PTH", "TRY", "PERF"]
+ignore = ["PLR0913", "PLR2004", "TRY003", "TRY300", "RUF001", "RUF002", "RUF003", "PERF401", "PLR0917", "PLC0415", "PLR0912", "PLR0911", "PLR0915"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+check_untyped_defs = true
+ignore_missing_imports = true
+warn_return_any = false
+mypy_path = "src"
+packages = ["pharmacovigilance"]
+disable_error_code = ["arg-type", "call-overload", "attr-defined", "return-value", "assignment", "operator", "index", "union-attr", "no-untyped-call"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E501", "PTH"]
+"tests/*.py" = ["S101", "PLR2004"]
+"src/pharmacovigilance/export_dashboard.py" = ["E501", "PTH"]
+"src/pharmacovigilance/pipeline.py" = ["E501", "PTH"]
+"src/pharmacovigilance/signals.py" = ["E501"]
+"src/pharmacovigilance/nlp.py" = ["E501"]

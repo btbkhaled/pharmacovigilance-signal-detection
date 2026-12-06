@@ -1,0 +1,12 @@
+data/raw
+data/processed
+.venv
+.git
+.github
+dashboard/node_modules
+dashboard/.next
+dashboard/.vercel
+marketing
+reports
+docs
+tests

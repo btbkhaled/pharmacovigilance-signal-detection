@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: Python · lint, types and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --extra dev
+      - run: uv run ruff check .
+      - run: uv run mypy src
+      - run: uv run pytest
+      - run: uv run python scripts/check_data_budget.py
+
+  r:
+    name: R · independent 2 × 2 check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.4"
+      - run: Rscript r/cross_check.R
+
+  nextjs:
+    name: Next.js · typecheck, build and routes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: dashboard/pnpm-lock.yaml
+      - working-directory: dashboard
+        run: pnpm install --frozen-lockfile
+      - working-directory: dashboard
+        run: pnpm typecheck
+      - working-directory: dashboard
+        run: pnpm build
+      - name: Smoke test all routes
+        run: |
+          cd dashboard
+          pnpm start -p 3000 &
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/ || true)
+            [ "$code" = "200" ] && break
+            sleep 1
+          done
+          for path in "" data signals drugs events temporal nlp methods; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:3000/$path")
+            echo "$code /$path"
+            [ "$code" = "200" ] || exit 1
+          done
+
+  docker:
+    name: Docker · dashboard image and smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t pharmacovigilance-signal-detection:ci .
+      - run: |
+          docker run -d --name pharmacovigilance-ci -p 3001:3000 pharmacovigilance-signal-detection:ci
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3001/ || true)
+            [ "$code" = "200" ] && break
+            sleep 1
+          done
+          echo "home=$code"
+          curl -s http://localhost:3001/ | grep -q "Every report is a hypothesis"
+          docker rm -f pharmacovigilance-ci

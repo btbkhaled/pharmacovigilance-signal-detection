@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Signal Desk: pharmacovigilance signal detection and serious-outcome triage"
+authors:
+  - family-names: "Ben Taieb"
+    given-names: "Khaled"
+version: "1.0.0"
+date-released: "2026-12-06"
+url: "https://pharmacovigilance-signal-detection.vercel.app"
+repository-code: "https://github.com/btbkhaled/pharmacovigilance-signal-detection"
+license: MIT
+keywords:
+  - pharmacovigilance
+  - FAERS
+  - disproportionality
+  - ROR
+  - PRR
+  - drug safety

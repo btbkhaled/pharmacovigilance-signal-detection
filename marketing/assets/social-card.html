@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; width:1200px; height:630px; overflow:hidden; background:#1b1330; color:#f6f1ff; font-family:Inter,-apple-system,sans-serif; position:relative; }
+  body::before { content:""; position:absolute; inset:0; background:
+    radial-gradient(620px 360px at 92% 6%, rgba(225,29,72,.24), transparent 70%),
+    radial-gradient(560px 320px at 0% 110%, rgba(91,33,182,.35), transparent 70%); }
+  .grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px); background-size:36px 36px; mask-image:linear-gradient(90deg,transparent,#000 25%,#000 80%,transparent); }
+  .wrap { position:relative; z-index:2; padding:60px 72px; height:100%; display:flex; flex-direction:column; justify-content:space-between; }
+  .kicker { font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#fda4af; font-weight:700; }
+  h1 { margin:16px 0 0; font-family:Georgia,serif; font-size:76px; line-height:.94; letter-spacing:-.05em; font-weight:500; max-width:820px; }
+  h1 span { color:#fda4af; font-style:italic; }
+  .sub { margin-top:16px; font-size:20px; color:#d8cdeb; max-width:680px; line-height:1.4; }
+  .bottom { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:7px 13px; font-size:12px; color:#cdbfe3; background:rgba(255,255,255,.04); }
+  .metrics { display:flex; gap:12px; }
+  .metric { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); border-radius:12px; padding:12px 16px; min-width:128px; }
+  .metric b { display:block; font-family:"SFMono-Regular",monospace; font-size:22px; color:#fda4af; font-weight:500; }
+  .metric span { font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+  .radar { position:absolute; right:60px; top:100px; width:310px; height:310px; border:1px solid rgba(253,164,175,.18); border-radius:50%; }
+  .radar.two { width:200px; height:200px; right:115px; top:155px; border-color:rgba(196,181,253,.22); }
+  .radar.three { width:90px; height:90px; right:170px; top:210px; border-color:rgba(253,164,175,.25); }
+  .dot { position:absolute; width:9px; height:9px; border-radius:50%; background:#fda4af; box-shadow:0 0 24px rgba(253,164,175,.5); }
+  .footer { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.35); }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="radar"></div><div class="radar two"></div><div class="radar three"></div>
+  <div class="dot" style="right:206px;top:236px"></div>
+  <div class="wrap">
+    <div>
+      <div class="kicker">Signature Project 07 · Pharmacovigilance · Drug Safety</div>
+      <h1>Signal Desk<br/><span>every report is a hypothesis.</span></h1>
+      <p class="sub">1.47M deduplicated FAERS cases, ROR/PRR signals, indication-confounding flags and serious-outcome triage — with the denominator on the table.</p>
+    </div>
+    <div class="bottom">
+      <div>
+        <div class="chips"><span class="chip">FAERS 2025</span><span class="chip">ROR / PRR</span><span class="chip">indication flags</span><span class="chip">H1 vs H2</span><span class="chip">NLP triage</span></div>
+        <div class="footer" style="margin-top:18px">Research use only · signal ≠ causation · no incidence claim</div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><b>1.47M</b><span>deduplicated cases</span></div>
+        <div class="metric"><b>3,459</b><span>priority signals</span></div>
+        <div class="metric"><b>0.882</b><span>AUROC</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
