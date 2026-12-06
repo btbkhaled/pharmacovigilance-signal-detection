@@ -15,7 +15,7 @@ export function Topbar() {
             <span className="mono">2025</span> · 4 quarters
           </span>
           <span className="chip chip-coral hidden sm:inline-flex">RESEARCH USE</span>
-          <Link href="/signals" className="btn h-8 gap-1.5 px-2.5 text-[11px]" aria-label="Open the signal explorer">
+          <Link href="/signals" className="btn h-8 gap-1.5 px-2.5 text-[11px]">
             <Radar className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Find a signal</span>
           </Link>

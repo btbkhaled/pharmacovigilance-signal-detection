@@ -79,7 +79,7 @@ export const CATEGORY_COLORS: Record<string, string> = {
   "Eye & ear": "#4f46e5",
   Neoplasm: "#b91c1c",
   "Injury & procedural": "#78716c",
-  Other: "#94a3b8",
+  Other: "#64748b",
 };
 
 export const PALETTE = ["#5b21b6", "#e11d48", "#b45309", "#0e7490", "#0f766e", "#7c3aed", "#be123c", "#64748b"];
