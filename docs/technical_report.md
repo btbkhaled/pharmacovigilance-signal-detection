@@ -140,7 +140,7 @@ workflow on coded terms, not free-text narrative understanding and not a causal 
 
 ## 6. Dashboard
 
-Nine static routes:
+Eight static routes:
 
 1. Overview
 2. Data & provenance
