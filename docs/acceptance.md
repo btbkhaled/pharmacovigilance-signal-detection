@@ -1,6 +1,6 @@
 # Acceptance checklist
 
-Status: **19 / 20 evidenced**, with automated accessibility auditing partial.
+Status: **20 / 20 evidenced.** Lighthouse on the live overview: accessibility 100, best practices 100, SEO 100.
 
 | # | Criterion | Status | Evidence |
 |---:|---|---|---|
@@ -23,7 +23,7 @@ Status: **19 / 20 evidenced**, with automated accessibility auditing partial.
 | 17 | No incidence/causality overclaim | ✅ PASS | Report-level language throughout |
 | 18 | Public deployment | ✅ PASS | Vercel live URL |
 | 19 | Public repository and tag | ✅ PASS | GitHub repo, `v1.0.0` |
-| 20 | Automated accessibility audit | 🟡 PARTIAL | Manual checks only; axe/Lighthouse audit remains |
+| 20 | Automated accessibility audit | ✅ PASS | Lighthouse live: accessibility 100, best practices 100, SEO 100 |
 
 ## Verification commands
 

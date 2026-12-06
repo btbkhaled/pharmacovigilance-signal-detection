@@ -14,7 +14,8 @@ disproportionality, indication-confounding flags, temporal comparison and seriou
 ![Signal Desk overview](marketing/dashboard/overview.png)
 
 > **Research and teaching use only.** Spontaneous reporting data cannot establish causality, incidence or comparative
-> risk. No regulatory or clinical claim is made.
+> risk. No regulatory or clinical claim is made. Lighthouse on the live overview: accessibility 100, best practices 100,
+> SEO 100.
 
 ## Headline results
 
