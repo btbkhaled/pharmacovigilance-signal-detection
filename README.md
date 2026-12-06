@@ -45,6 +45,10 @@ disproportionality, indication-confounding flags, temporal comparison and seriou
   calibration and top coefficients.
 - **Next.js dashboard** — eight static routes, interactive signal explorer, drug profiles and CSV export.
 
+## Stack note
+
+The portfolio standard is a static **Next.js** dashboard rather than Streamlit; Recharts replaces Plotly. FAERS intermediates are parquet and the deployed dashboard consumes precomputed JSON, so PostgreSQL is not required for the public build.
+
 ## Dashboard routes
 
 | Route | What it answers |
