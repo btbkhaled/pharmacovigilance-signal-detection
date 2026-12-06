@@ -122,7 +122,7 @@ export function SignalExplorer() {
                 {item.label}
               </button>
             ))}
-            <span className="ml-auto text-[10px] text-muted">{filtered.length} shown · {signals.total_pairs.toLocaleString()} pairs total</span>
+            <span className="ml-auto text-[10px] text-muted">{filtered.length} shown · {formatNumber(signals.total_pairs, 0)} pairs total</span>
           </div>
         </div>
 
